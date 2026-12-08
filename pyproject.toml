@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petrodrill-bench"
+version = "1.0.0"
+description = "Petroleum engineering evaluation suite used in the PetroDrill paper: loaders, prompts, splits and scoring for PetroBench, FormationEval and SuperGPQA-petroleum"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.19", "transformers"]
+api = ["openai>=1.0"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+petrodrill_bench = ["splits/*.txt", "checksums.txt"]
